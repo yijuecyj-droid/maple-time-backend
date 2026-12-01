@@ -1,0 +1,28 @@
+{
+  "name": "maple-time-backend",
+  "version": "0.1.0",
+  "description": "Maple Time backend — Users, Listings, Orders, Leveling. Built test-first.",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx src/api/start.ts",
+    "start": "tsx src/api/start.ts",
+    "test": "tsc --noEmit && node --import tsx --test test/**/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "db:migrate": "tsx src/persistence/migrate.ts",
+    "db:seed": "tsx src/persistence/seed.ts",
+    "example": "tsx example.ts"
+  },
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^22.9.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.10.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,9 +1,11 @@
 # Render Blueprint — New → Blueprint → connect this repo, Render reads this file.
+# Free-tier demo configuration: in-memory storage, no persistent disk.
+# Data resets whenever the service restarts or wakes from idle.
 services:
   - type: web
     name: maple-time-api
     runtime: node
-    plan: starter            # persistent disk needs a paid instance (Free has no disk)
+    plan: free               # free tier: no disk, sleeps after 15 min idle
     region: singapore        # closest Render region to Malaysia
     buildCommand: npm ci --include=dev && npm run typecheck
     startCommand: npm start
@@ -12,16 +14,10 @@ services:
       - key: NODE_ENV
         value: production
       - key: REPO
-        value: sqlite
-      - key: DB_PATH
-        value: /var/data/maple-time.sqlite
+        value: memory        # in-memory repos (no sqlite, no disk needed)
       - key: CORS_ORIGIN
         sync: false          # fill in your Vercel URL after the frontend is deployed
       - key: SETTLEMENT_INTERVAL_MINUTES
         value: "60"
-      # - key: HOLD_DAYS     # optional: set 0 for a demo where EXP appears quickly
-      #   value: "0"
-    disk:
-      name: maple-data
-      mountPath: /var/data
-      sizeGB: 1
+      - key: HOLD_DAYS
+        value: "0"           # demo: EXP appears immediately, no 7-day hold
